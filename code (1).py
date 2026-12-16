@@ -27,7 +27,8 @@ intents.presences = True
 bot = commands.Bot(
     command_prefix=commands.when_mentioned_or(DEFAULT_PREFIX),
     intents=intents,
-    self_bot=True
+    self_bot=True,
+    help_command=None
 )
 
 # --- STATE MANAGEMENT ---
