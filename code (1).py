@@ -988,4 +988,35 @@ discord.http.USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit
 # Otherwise, just ensure you aren't passing 'bot=True' anywhere.
 
 bot.run   
-bot.run(TOKEN)
+import discord
+import os
+
+# 1. Get the token from Render's Environment Variables
+TOKEN = os.getenv('TOKEN')
+
+if not TOKEN:
+    print("ERROR: No TOKEN found in environment variables!")
+    exit()
+
+# 2. Setup Intents (Required for most bots/self-bots)
+intents = discord.Intents.default()
+intents.message_content = True
+intents.messages = True
+intents.guilds = True
+intents.members = True
+
+# 3. Create the bot instance
+bot = discord.Bot(intents=intents)
+
+# 4. PATCH: Force User-Agent headers for Self-Bot compatibility
+# This makes the request look like it's coming from a standard browser/client
+discord.http.USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+
+# 5. Run the bot
+# Note: 'bot=False' is deprecated in v2+, so we rely on the USER_AGENT patch above
+try:
+    bot.run(TOKEN)
+except discord.errors.LoginFailure:
+    print("Login Failed: Ensure you are using a USER TOKEN (Self-Bot), not a BOT TOKEN.")
+except Exception as e:
+    print(f"Unexpected Error: {e}")
