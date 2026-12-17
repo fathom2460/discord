@@ -987,5 +987,5 @@ discord.http.USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit
 # If you have a specific self-bot library, import it. 
 # Otherwise, just ensure you aren't passing 'bot=True' anywhere.
 
-bot.run(TOKEN)    
-    bot.run(TOKEN)
+bot.run   
+bot.run(TOKEN)
