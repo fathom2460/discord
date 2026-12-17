@@ -976,7 +976,7 @@ async def on_command_error(ctx, error):
 
 # --- RUN BOT ---
 if __name__ == '__main__':
-import discord
+    import discord
 
 # Patch discord.py to allow self-botting
 discord.utils.setup_logging()
