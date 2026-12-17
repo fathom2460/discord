@@ -976,4 +976,4 @@ async def on_command_error(ctx, error):
 
 # --- RUN BOT ---
 if __name__ == '__main__':
-    bot.run(TOKEN)
+    bot.run(TOKEN, bot=False) # 'bot=False' tells Discord this is a user account
