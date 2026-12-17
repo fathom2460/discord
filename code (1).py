@@ -11,7 +11,7 @@ import os
 
 # --- CONFIGURATION ---
 import os
-TOKEN = os.getenv('TOKEN', 'MTI3MjI5NDM1NTQ3Nzk5MTQ3Ng.GTy3dk.WBRMuBaUnbbbZBawILFJkQNjYjuXK4KWiFKv2g') # Replace with your Discord User Token
+TOKEN = os.getenv('TOKEN', 'YOUR_TOKEN_HERE') # Replace with your Discord User Token
 DEFAULT_PREFIX = '-'
 
 # --- INTENTS ---
