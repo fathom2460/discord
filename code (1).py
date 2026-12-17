@@ -976,4 +976,16 @@ async def on_command_error(ctx, error):
 
 # --- RUN BOT ---
 if __name__ == '__main__':
+import discord
+
+# Patch discord.py to allow self-botting
+discord.utils.setup_logging()
+
+# Force the user agent to look like a standard client
+discord.http.USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+
+# If you have a specific self-bot library, import it. 
+# Otherwise, just ensure you aren't passing 'bot=True' anywhere.
+
+bot.run(TOKEN)    
     bot.run(TOKEN)
